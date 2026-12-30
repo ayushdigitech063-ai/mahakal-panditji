@@ -12,7 +12,7 @@ interface TourCardProps {
 }
 
 export const TourCard: React.FC<TourCardProps> = ({ tour }) => {
-  const whatsAppNumber = '919876543210';
+  const whatsAppNumber = '919826365960';
   const whatsAppText = encodeURIComponent(
     `Pranam Pandit Ji, I want to enquire about booking the spiritual tour "${tour.name}" (${tour.duration}, starting ₹${tour.startingPrice}). Please share tour package details.`
   );

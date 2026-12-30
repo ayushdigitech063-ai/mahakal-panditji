@@ -32,6 +32,7 @@ export interface Pooja {
   image: string;
   description: string;
   benefits: string[];
+  benefitsHindi?: string[];
   procedure: string[];
   duration: string;
   samagri: string[];

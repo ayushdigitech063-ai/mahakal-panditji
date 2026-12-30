@@ -12,8 +12,8 @@ export const DirectConnectCard: React.FC<DirectConnectCardProps> = ({
   title = 'Direct Pandit Ji Booking & Assistance',
   subtitle = 'No form filling required! Connect directly with Ujjain Acharya coordination team via WhatsApp or Direct Call.',
 }) => {
-  const whatsAppNumber = '919876543210';
-  const phoneNumber = '+919876543210';
+  const whatsAppNumber = '919826365960';
+  const phoneNumber = '+919826365960';
 
   return (
     <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#eadfce] shadow-spiritual space-y-6 text-center">

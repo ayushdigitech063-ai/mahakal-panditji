@@ -11,22 +11,55 @@ import { LoadingSpinner } from '../../../components/ui/LoadingSpinner';
 import { poojaService } from '../../../services/poojaService';
 import { Pooja } from '../../../types';
 
+const BENEFIT_HINDI_MAP: Record<string, string> = {
+  'promotes marital harmony': 'दांपत्य जीवन में मधुरता एवं सामंजस्य बढ़ता है',
+  'reduces family conflicts': 'पारिवारिक कलह और मतभेद कम होते हैं',
+  'brings mental peace': 'मानसिक शांति एवं सुकून की प्राप्ति होती है',
+  'increases confidence': 'आत्मविश्वास में वृद्धि होती है',
+  'supports career stability': 'करियर एवं व्यवसाय में स्थिरता आती है',
+  'reduces stress and anxiety': 'तनाव और चिंता से मुक्ति मिलती है',
+  'brings positivity and stability': 'जीवन में सकारात्मकता एवं स्थिरता आती है',
+  'removes kaal sarp dosh': 'कालसर्प दोष के अशुभ प्रभाव दूर होते हैं',
+  'removes mangal dosh': 'मंगल दोष का निवारण होता है',
+  'removes pitra dosh': 'पितृ दोष से मुक्ति एवं पितरों का आशीर्वाद मिलता है',
+  'brings prosperity and wealth': 'सुख-समृद्धि एवं धन-धान्य की वृद्धि होती है',
+  'improves health and longevity': 'उत्तम स्वास्थ्य एवं दीर्घायु की प्राप्ति होती है',
+  'removes obstacles in marriage': 'विवाह में आ रही बाधाएं दूर होती हैं',
+  'protects from negative energies': 'नकारात्मक ऊर्जा एवं बाधाओं से रक्षा होती है',
+};
+
+function translateBenefitToHindi(benefit: string): string {
+  const normalized = benefit.trim().toLowerCase();
+  if (BENEFIT_HINDI_MAP[normalized]) {
+    return BENEFIT_HINDI_MAP[normalized];
+  }
+  return benefit;
+}
+
 export default function PoojaDetailPage() {
   const params = useParams();
   const slug = params?.slug as string;
   const [pooja, setPooja] = useState<Pooja | null>(null);
+  const [relatedPoojas, setRelatedPoojas] = useState<Pooja[]>([]);
   const [loading, setLoading] = useState(true);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  const whatsAppNumber = '919876543210';
-  const phoneNumber = '+919876543210';
+  const whatsAppNumber = '919826365960';
+  const phoneNumber = '+919826365960';
 
   useEffect(() => {
     if (slug) {
-      poojaService.getPoojaBySlug(slug).then((data) => {
-        setPooja(data);
-        setLoading(false);
-      });
+      Promise.all([poojaService.getPoojaBySlug(slug), poojaService.getPoojas()])
+        .then(([data, allPoojas]) => {
+          setPooja(data);
+          if (data && allPoojas.length > 0) {
+            const others = allPoojas.filter((p) => p.slug !== data.slug);
+            const sameCategory = others.filter((p) => p.category === data.category);
+            const rest = others.filter((p) => p.category !== data.category);
+            setRelatedPoojas([...sameCategory, ...rest].slice(0, 3));
+          }
+          setLoading(false);
+        });
     }
   }, [slug]);
 
@@ -150,18 +183,41 @@ export default function PoojaDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             {/* Benefits */}
-            <div className="bg-white rounded-3xl border border-[#eadfce] p-8 shadow-sm space-y-4">
-              <h3 className="heading-spiritual text-xl font-bold text-[#7a1f1f]">
-                Key Benefits & Divine Blessings
-              </h3>
-              <ul className="space-y-3">
-                {pooja.benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-[#2b2118]">
-                    <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="bg-white rounded-3xl border border-[#eadfce] p-6 sm:p-8 shadow-sm space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                {/* Left Side: English */}
+                <div className="space-y-4">
+                  <h3 className="heading-spiritual text-xl font-bold text-[#7a1f1f] border-b border-[#eadfce] pb-2.5">
+                    Key Benefits & Divine Blessings
+                  </h3>
+                  <ul className="space-y-3">
+                    {pooja.benefits.map((b, i) => (
+                      <li key={i} className="flex items-start gap-3 text-sm text-[#2b2118]">
+                        <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Right Side: Hindi */}
+                <div className="space-y-4 md:border-l md:border-[#eadfce] md:pl-8">
+                  <h3 className="heading-spiritual text-xl font-bold text-[#7a1f1f] border-b border-[#eadfce] pb-2.5">
+                    मुख्य लाभ एवं दिव्य आशीर्वाद
+                  </h3>
+                  <ul className="space-y-3">
+                    {(pooja.benefitsHindi && pooja.benefitsHindi.length > 0
+                      ? pooja.benefitsHindi
+                      : pooja.benefits.map((b) => translateBenefitToHindi(b))
+                    ).map((b, i) => (
+                      <li key={i} className="flex items-start gap-3 text-sm text-[#2b2118]">
+                        <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
 
             {/* Procedure */}
@@ -298,6 +354,65 @@ export default function PoojaDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* Related Poojas Section */}
+        {relatedPoojas.length > 0 && (
+          <section className="pt-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#eadfce] pb-3">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#c96b18]">
+                  Sacred Anushthans
+                </span>
+                <h2 className="heading-spiritual text-2xl sm:text-3xl font-bold text-[#7a1f1f]">
+                  Related Poojas (संबंधित पूजा सेवाएं)
+                </h2>
+              </div>
+              <Link href="/pooja" className="text-xs sm:text-sm font-bold text-[#c96b18] hover:underline">
+                View All →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relatedPoojas.map((item, idx) => (
+                <Link
+                  key={item._id || item.slug || idx}
+                  href={`/pooja/${item.slug}`}
+                  className="group bg-white rounded-3xl border border-[#eadfce] overflow-hidden shadow-sm hover:shadow-spiritual transition-all flex flex-col"
+                >
+                  <div className="relative h-48 bg-amber-50 overflow-hidden">
+                    <Image
+                      src={resolveImageUrl(item.image)}
+                      alt={item.name}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    {item.category && (
+                      <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[#8f3f12] text-[11px] font-bold px-3 py-1 rounded-full border border-amber-200">
+                        {item.category}
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1.5">
+                      <h3 className="heading-spiritual text-lg font-bold text-[#7a1f1f] group-hover:text-[#c96b18] transition-colors line-clamp-1">
+                        {item.name}
+                      </h3>
+                      <p className="text-xs text-[#75695d] line-clamp-2 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between pt-3 border-t border-[#eadfce]/70 text-xs">
+                      <span className="text-[#75695d] font-medium">{item.duration}</span>
+                      <span className="font-bold text-[#7a1f1f] text-sm">
+                        ₹{item.price?.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />

@@ -17,7 +17,7 @@ export default function HotelsPage() {
   // Filters State
   const [search, setSearch] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('ALL');
-  const [propertyType, setPropertyType] = useState('Hotel');
+  const [propertyType, setPropertyType] = useState('ALL');
   const [maxPrice, setMaxPrice] = useState(6000);
   const [minRating, setMinRating] = useState(0);
 
@@ -42,7 +42,12 @@ export default function HotelsPage() {
   const filteredHotels = hotels.filter((h) => {
     const matchesSearch = h.name.toLowerCase().includes(search.toLowerCase()) || h.description.toLowerCase().includes(search.toLowerCase());
     const matchesLocation = selectedLocation === 'ALL' || h.location.includes(selectedLocation) || selectedLocation.includes(h.location);
-    const matchesType = propertyType === 'ALL' || h.propertyType === propertyType;
+    const matchesType =
+      propertyType === 'ALL'
+        ? true
+        : propertyType === '3 Star' || propertyType === '4 Star' || propertyType === '5 Star'
+        ? (h as any).starCategory === propertyType
+        : h.propertyType === propertyType;
     const matchesPrice = h.startingPrice <= maxPrice;
     const matchesRating = h.rating >= minRating;
 
@@ -90,8 +95,8 @@ export default function HotelsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
-            {filteredHotels.map((hotel) => (
-              <HotelCard key={hotel.id} hotel={hotel} onEnquire={handleOpenEnquiry} />
+            {filteredHotels.map((hotel, idx) => (
+              <HotelCard key={hotel._id || hotel.id || hotel.slug || idx} hotel={hotel} onEnquire={handleOpenEnquiry} />
             ))}
           </div>
         )}

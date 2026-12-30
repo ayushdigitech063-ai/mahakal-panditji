@@ -40,7 +40,7 @@ export default function ContactPage() {
 
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-[#c96b18] shrink-0" />
-                  <a href="tel:+919876543210" className="font-semibold text-[#8f3f12]">+91 98765 43210</a>
+                  <a href="tel:+919826365960" className="font-semibold text-[#8f3f12]">+91 98263 65960</a>
                 </div>
 
                 <div className="flex items-center gap-3">

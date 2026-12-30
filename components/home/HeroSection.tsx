@@ -183,7 +183,7 @@ export default function HeroSection() {
           className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-row items-center justify-center sm:gap-4 w-full max-w-md sm:max-w-none mx-auto"
         >
           <Link
-            href="/pandits"
+            href="/pandit-ji-in-ujjain"
             className="inline-flex items-center justify-center gap-1 bg-saffron-gradient text-white px-3 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-full font-bold text-xs sm:text-base shadow-spiritual hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-amber-300/40 text-center truncate"
           >
             <span>पंडित जी खोजें</span>

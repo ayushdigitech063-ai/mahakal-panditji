@@ -12,7 +12,7 @@ interface PackageCardProps {
 }
 
 export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
-  const whatsAppNumber = '919876543210';
+  const whatsAppNumber = '919826365960';
   const whatsAppText = encodeURIComponent(
     `Pranam Pandit Ji, I am interested in booking the "${pkg.name}" (${pkg.duration}, starting ₹${pkg.startingPrice}). Please share availability and booking details.`
   );

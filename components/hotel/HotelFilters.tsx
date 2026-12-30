@@ -30,34 +30,31 @@ export const HotelFilters: React.FC<HotelFiltersProps> = ({
 }) => {
   return (
     <div className="bg-white p-6 rounded-3xl border border-[#eadfce] shadow-sm space-y-6">
-      {/* Centered Property Type Toggle Buttons (Hotels vs Dharmashalas only) */}
+      {/* Centered Property & Star Category Toggle Buttons */}
       <div className="flex justify-center border-b border-[#eadfce] pb-4">
-        <div className="flex items-center gap-2 bg-[#fffaf2] p-1.5 rounded-full border border-[#eadfce] shadow-xs">
-          <button
-            type="button"
-            onClick={() => onPropertyTypeChange('Hotel')}
-            className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
-              propertyType === 'Hotel'
-                ? 'bg-saffron-gradient text-white shadow-md'
-                : 'text-[#75695d] hover:text-[#7a1f1f]'
-            }`}
-          >
-            <Building className="w-4 h-4" />
-            <span>Hotels</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onPropertyTypeChange('Dharmashala')}
-            className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
-              propertyType === 'Dharmashala'
-                ? 'bg-saffron-gradient text-white shadow-md'
-                : 'text-[#75695d] hover:text-[#7a1f1f]'
-            }`}
-          >
-            <Home className="w-4 h-4" />
-            <span>Dharmashalas</span>
-          </button>
+        <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 bg-[#fffaf2] p-1.5 rounded-3xl sm:rounded-full border border-[#eadfce] shadow-xs">
+          {[
+            { value: 'ALL', label: 'All', icon: null },
+            { value: 'Hotel', label: 'Hotels', icon: <Building className="w-4 h-4" /> },
+            { value: '3 Star', label: '3 Star', icon: <Star className="w-3.5 h-3.5 fill-current" /> },
+            { value: '4 Star', label: '4 Star', icon: <Star className="w-3.5 h-3.5 fill-current" /> },
+            { value: '5 Star', label: '5 Star', icon: <Star className="w-3.5 h-3.5 fill-current" /> },
+            { value: 'Dharmashala', label: 'Dharmashalas', icon: <Home className="w-4 h-4" /> },
+          ].map((tab) => (
+            <button
+              key={tab.value}
+              type="button"
+              onClick={() => onPropertyTypeChange(tab.value)}
+              className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all ${
+                propertyType === tab.value
+                  ? 'bg-saffron-gradient text-white shadow-md'
+                  : 'text-[#75695d] hover:text-[#7a1f1f]'
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          ))}
         </div>
       </div>
 

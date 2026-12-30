@@ -4,8 +4,8 @@ import React from 'react';
 import { Phone } from 'lucide-react';
 
 export const FloatingContactWidget: React.FC = () => {
-  const whatsAppNumber = '919876543210';
-  const phoneNumber = '+919876543210';
+  const whatsAppNumber = '919826365960';
+  const phoneNumber = '+919826365960';
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2.5 items-end group">

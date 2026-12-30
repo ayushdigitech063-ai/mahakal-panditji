@@ -12,7 +12,8 @@ interface BlogCardProps {
 
 export const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
   return (
-    <article className="bg-white rounded-3xl border border-[#eadfce] overflow-hidden shadow-spiritual hover:shadow-spiritual-hover transition-all duration-300 flex flex-col group">
+    <Link href={`/blog/${blog.slug}`} className="block h-full">
+      <article className="h-full bg-white rounded-3xl border border-[#eadfce] overflow-hidden shadow-spiritual hover:shadow-spiritual-hover transition-all duration-300 flex flex-col group cursor-pointer">
       <div className="relative h-48 w-full overflow-hidden bg-amber-950/10">
         <Image
           src={blog.featuredImage}
@@ -48,15 +49,15 @@ export const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
         </div>
 
         <div className="pt-2 border-t border-[#eadfce]">
-          <Link
-            href={`/blog/${blog.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c96b18] hover:text-[#8f3f12] transition-colors"
+          <span
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c96b18] group-hover:text-[#8f3f12] transition-colors"
           >
             <span>Read Full Article</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </span>
         </div>
       </div>
     </article>
+    </Link>
   );
 };

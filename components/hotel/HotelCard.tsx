@@ -13,7 +13,7 @@ interface HotelCardProps {
 
 export const HotelCard: React.FC<HotelCardProps> = ({ hotel }) => {
   const isDharmashala = hotel.propertyType === 'Dharmashala';
-  const whatsAppNumber = '919876543210';
+  const whatsAppNumber = '919826365960';
   const whatsAppText = encodeURIComponent(
     `Pranam Pandit Ji, I am interested in booking accommodation at "${hotel.name}" (${hotel.location}, starting ₹${hotel.startingPrice}/night). Please share room availability and reservation details.`
   );

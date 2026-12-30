@@ -11,7 +11,7 @@ interface TravelCardProps {
 }
 
 export const TravelCard: React.FC<TravelCardProps> = ({ service }) => {
-  const whatsAppNumber = '919876543210';
+  const whatsAppNumber = '919826365960';
   const whatsAppText = encodeURIComponent(
     `Pranam Pandit Ji, I want to book cab travel for "${service.name}" (${service.vehicleType}, ${service.capacity} Passengers, starting ₹${service.startingPrice}). Please share cab availability and tariff details.`
   );

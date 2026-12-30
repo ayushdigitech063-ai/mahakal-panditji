@@ -19,7 +19,7 @@ export default function TravelPage() {
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [selectedVehicleName, setSelectedVehicleName] = useState('');
 
-  const whatsAppNumber = '919876543210';
+  const whatsAppNumber = '919826365960';
 
   useEffect(() => {
     async function fetchData() {

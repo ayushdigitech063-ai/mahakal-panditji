@@ -23,6 +23,7 @@ export default function AdminPoojasPage() {
     price: 3100,
     category: 'Rudrabhishek',
     benefits: 'Removes negative energies, Health & Longevity',
+    benefitsHindi: 'नकारात्मक ऊर्जा दूर होती है, उत्तम स्वास्थ्य एवं दीर्घायु की प्राप्ति होती है',
     procedure: 'Sankalp, Abhishek with Panchamrit, Laghu Rudra Jaap, Aarti',
     samagri: 'Panchamrit, Belpatra, Bhasma, Gangajal',
     tags: 'महाकाल रुद्राभिषेक, उज्जैन पूजा, कालसर्प दोष',
@@ -101,6 +102,7 @@ export default function AdminPoojasPage() {
       price: 3100,
       category: 'Rudrabhishek',
       benefits: 'Removes negative energies, Ensures health & longevity',
+      benefitsHindi: 'नकारात्मक ऊर्जा दूर होती है, उत्तम स्वास्थ्य एवं दीर्घायु की प्राप्ति होती है',
       procedure: 'Sankalp & Ganpati Pujan, Abhishek with 11 dravyans, Aarti',
       samagri: 'Panchamrit, Belpatra (108), Bhasma, Gangajal',
       tags: 'महाकाल रुद्राभिषेक, उज्जैन पूजा, कालसर्प दोष',
@@ -122,6 +124,7 @@ export default function AdminPoojasPage() {
       price: p.price,
       category: p.category,
       benefits: p.benefits.join(', '),
+      benefitsHindi: (p.benefitsHindi || []).join(', '),
       procedure: p.procedure.join(', '),
       samagri: (p.samagri || []).join(', '),
       tags: (p.tags || []).join(', '),
@@ -139,6 +142,9 @@ export default function AdminPoojasPage() {
       const payload = {
         ...formData,
         benefits: formData.benefits.split(',').map((s) => s.trim()),
+        benefitsHindi: formData.benefitsHindi
+          ? formData.benefitsHindi.split(',').map((s) => s.trim()).filter(Boolean)
+          : [],
         procedure: formData.procedure.split(',').map((s) => s.trim()),
         samagri: formData.samagri.split(',').map((s) => s.trim()),
         tags: formData.tags ? formData.tags.split(',').map((s) => s.trim()) : [],
@@ -336,6 +342,17 @@ export default function AdminPoojasPage() {
                   required
                   value={formData.benefits}
                   onChange={(e) => setFormData({ ...formData, benefits: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-[#eadfce] bg-[#fffaf2]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold uppercase text-[#75695d] mb-1">Benefits in Hindi (Comma separated)</label>
+                <input
+                  type="text"
+                  value={formData.benefitsHindi}
+                  onChange={(e) => setFormData({ ...formData, benefitsHindi: e.target.value })}
+                  placeholder="जैसे: मानसिक शांति मिलती है, पारिवारिक कलह दूर होते हैं"
                   className="w-full px-3 py-2 rounded-xl border border-[#eadfce] bg-[#fffaf2]"
                 />
               </div>

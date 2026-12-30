@@ -15,8 +15,8 @@ export const Navbar: React.FC = () => {
   const [poojasList, setPoojasList] = useState<Pooja[]>([]);
   const pathname = usePathname();
 
-  const whatsAppNumber = '919876543210';
-  const phoneNumber = '+919876543210';
+  const whatsAppNumber = '919826365960';
+  const phoneNumber = '+919826365960';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,7 +86,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           <Link
-            href="/pandits"
+            href="/pandit-ji-in-ujjain"
             className={`text-xs xl:text-sm font-medium transition-colors hover:text-[#c96b18] ${
               pathname === '/pandits' ? 'text-[#c96b18] font-semibold' : isScrolled ? 'text-[#2b2118]' : 'text-white/90'
             }`}

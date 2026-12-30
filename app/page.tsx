@@ -82,7 +82,7 @@ export default function HomePage() {
                 </p>
               </div>
               <Link
-                href="/pandits"
+                href="/pandit-ji-in-ujjain"
                 className="inline-flex items-center gap-2 text-sm font-bold text-[#c96b18] hover:text-[#8f3f12] transition-colors shrink-0"
               >
                 <span>View All Pandits</span>

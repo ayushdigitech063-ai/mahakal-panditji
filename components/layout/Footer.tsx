@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
   const siteName = settings?.siteName || 'Mahakal Pandit';
   const phone = settings?.phone || '+91 98765 43210';
   const email = settings?.email || 'contact@mahakalpandit.com';
-  const address = settings?.address || 'Mahakal Marg, Near Shri Mahakaleshwar Temple, Ujjain, Madhya Pradesh 456001';
+  const address = settings?.address || '22, Aditya Nagar, 456010, Ujjain, MP';
   const footerText = settings?.footerText || 'Connecting devotees with authentic Vedic Pandits in Ujjain for sacred rituals and spiritual peace.';
   const copyright = settings?.copyrightText || '© 2026 Mahakal Pandit. All Rights Reserved.';
 
@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
                 <Link href="/" className="hover:text-amber-400 transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/pandits" className="hover:text-amber-400 transition-colors">Find Pandit Ji</Link>
+                <Link href="/pandit-ji-in-ujjain" className="hover:text-amber-400 transition-colors">Find Pandit Ji</Link>
               </li>
               <li>
                 <Link href="/pooja" className="hover:text-amber-400 transition-colors">Mukhya Pooja Services</Link>

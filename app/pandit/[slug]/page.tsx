@@ -59,7 +59,7 @@ export default function PanditDetailPage() {
         <div className="flex-1 flex flex-col items-center justify-center pt-32 pb-20 px-4 text-center">
           <h1 className="heading-spiritual text-3xl font-bold text-[#7a1f1f]">Pandit Ji Profile Not Found</h1>
           <p className="text-sm text-[#75695d] mt-2 mb-6">The requested priest profile is either hidden or does not exist.</p>
-          <Link href="/pandits" className="bg-saffron-gradient text-white px-6 py-2.5 rounded-full font-semibold">
+          <Link href="/pandit-ji-in-ujjain" className="bg-saffron-gradient text-white px-6 py-2.5 rounded-full font-semibold">
             Back to All Pandits
           </Link>
         </div>
@@ -93,7 +93,7 @@ export default function PanditDetailPage() {
 
       <main className="flex-1 pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/pandits" className="inline-flex items-center gap-2 text-xs font-bold text-[#c96b18] hover:text-[#8f3f12] bg-white px-3.5 py-1.5 rounded-full border border-[#eadfce] shadow-xs">
+          <Link href="/pandit-ji-in-ujjain" className="inline-flex items-center gap-2 text-xs font-bold text-[#c96b18] hover:text-[#8f3f12] bg-white px-3.5 py-1.5 rounded-full border border-[#eadfce] shadow-xs">
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Pandits Directory</span>
           </Link>

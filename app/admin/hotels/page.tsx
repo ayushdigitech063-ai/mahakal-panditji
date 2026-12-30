@@ -21,6 +21,7 @@ export default function AdminHotelsPage() {
     name: '',
     slug: '',
     propertyType: 'Hotel' as 'Hotel' | 'Dharmashala',
+    starCategory: '' as '3 Star' | '4 Star' | '5 Star' | '',
     coverImage: '',
     location: 'Ujjain, Madhya Pradesh',
     description: '',
@@ -96,6 +97,7 @@ export default function AdminHotelsPage() {
       name: '',
       slug: '',
       propertyType: 'Hotel',
+      starCategory: '',
       coverImage: '/images/hotels/hotel1.jpg',
       location: 'Near Mahakaleshwar Temple, Ujjain',
       description: 'Clean, peaceful accommodation with 24/7 hot water, satvik dining, and temple proximity.',
@@ -113,6 +115,7 @@ export default function AdminHotelsPage() {
       name: h.name,
       slug: h.slug,
       propertyType: h.propertyType || 'Hotel',
+      starCategory: h.starCategory || '',
       coverImage: h.coverImage,
       location: h.location,
       description: h.description,
@@ -279,6 +282,19 @@ export default function AdminHotelsPage() {
                   >
                     <option value="Hotel">Hotel</option>
                     <option value="Dharmashala">Dharmashala</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold uppercase text-[#75695d] mb-1">Star Category</label>
+                  <select
+                    value={formData.starCategory}
+                    onChange={(e: any) => setFormData({ ...formData, starCategory: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-[#eadfce] bg-[#fffaf2]"
+                  >
+                    <option value="">None / Standard</option>
+                    <option value="3 Star">3 Star</option>
+                    <option value="4 Star">4 Star</option>
+                    <option value="5 Star">5 Star</option>
                   </select>
                 </div>
               </div>

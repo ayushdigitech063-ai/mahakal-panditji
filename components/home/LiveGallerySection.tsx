@@ -222,7 +222,7 @@ export const LiveGallerySection: React.FC = () => {
                 {/* Drawer Footer CTA: Direct WhatsApp Only */}
                 <div className="p-6 border-t border-[#eadfce] bg-[#fffaf2] space-y-3">
                   <a
-                    href={`https://wa.me/919876543210?text=${encodeURIComponent(`Pranam Pandit Ji, I want to inquire about ritual/pooja related to ${selectedItem.title}`)}`}
+                    href={`https://wa.me/919826365960?text=${encodeURIComponent(`Pranam Pandit Ji, I want to inquire about ritual/pooja related to ${selectedItem.title}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm"
