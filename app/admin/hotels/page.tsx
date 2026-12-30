@@ -115,7 +115,7 @@ export default function AdminHotelsPage() {
       name: h.name,
       slug: h.slug,
       propertyType: h.propertyType || 'Hotel',
-      starCategory: h.starCategory || '',
+      starCategory: (h as any).starCategory || '',
       coverImage: h.coverImage,
       location: h.location,
       description: h.description,

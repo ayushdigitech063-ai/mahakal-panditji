@@ -10,6 +10,7 @@ import { Footer } from '../../../components/layout/Footer';
 import { LoadingSpinner } from '../../../components/ui/LoadingSpinner';
 import { poojaService } from '../../../services/poojaService';
 import { Pooja } from '../../../types';
+import { resolveImageUrl } from '@/lib/api';
 
 const BENEFIT_HINDI_MAP: Record<string, string> = {
   'promotes marital harmony': 'दांपत्य जीवन में मधुरता एवं सामंजस्य बढ़ता है',
