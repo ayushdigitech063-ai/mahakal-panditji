@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Award, Heart, MapPin, Sparkles } from 'lucide-react';
-import { homepageService } from '../../services/homepageService';
+import { homepageService } from '@/services/otherServices';
 import { resolveImageUrl } from '@/lib/api';
 
 export default function HeroSection() {
@@ -14,7 +14,7 @@ export default function HeroSection() {
   const [heroVideoUrl, setHeroVideoUrl] = useState('/videos/hero.mp4');
 
   useEffect(() => {
-    homepageService.getHomepage().then((data) => {
+    homepageService.getHomepage().then((data: any) => {
       if (data?.hero?.videoUrl) {
         setHeroVideoUrl(resolveImageUrl(data.hero.videoUrl));
       }
