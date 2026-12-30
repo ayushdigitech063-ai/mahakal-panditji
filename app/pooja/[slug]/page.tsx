@@ -192,7 +192,7 @@ export default function PoojaDetailPage() {
                     Key Benefits & Divine Blessings
                   </h3>
                   <ul className="space-y-3">
-                    {pooja.benefits.map((b, i) => (
+                    {(pooja.benefits || []).map((b, i) => (
                       <li key={i} className="flex items-start gap-3 text-sm text-[#2b2118]">
                         <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                         <span>{b}</span>
@@ -209,7 +209,7 @@ export default function PoojaDetailPage() {
                   <ul className="space-y-3">
                     {(pooja.benefitsHindi && pooja.benefitsHindi.length > 0
                       ? pooja.benefitsHindi
-                      : pooja.benefits.map((b) => translateBenefitToHindi(b))
+                      : (pooja.benefits || []).map((b) => translateBenefitToHindi(b))
                     ).map((b, i) => (
                       <li key={i} className="flex items-start gap-3 text-sm text-[#2b2118]">
                         <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
