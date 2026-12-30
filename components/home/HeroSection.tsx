@@ -5,10 +5,21 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Award, Heart, MapPin, Sparkles } from 'lucide-react';
+import { homepageService } from '../../services/homepageService';
+import { resolveImageUrl } from '@/lib/api';
 
 export default function HeroSection() {
   const [showEarthIntro, setShowEarthIntro] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
+  const [heroVideoUrl, setHeroVideoUrl] = useState('/videos/hero.mp4');
+
+  useEffect(() => {
+    homepageService.getHomepage().then((data) => {
+      if (data?.hero?.videoUrl) {
+        setHeroVideoUrl(resolveImageUrl(data.hero.videoUrl));
+      }
+    }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     // Check if user has ALREADY SEEN the intro in this browser session
@@ -129,13 +140,14 @@ export default function HeroSection() {
       {/* Background Video Layer */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
+          key={heroVideoUrl}
           autoPlay
           muted
           loop
           playsInline
           className="w-full h-full object-cover scale-105 opacity-80"
         >
-          <source src="/videos/hero.mp4" type="video/mp4" />
+          <source src={heroVideoUrl} type="video/mp4" />
         </video>
         {/* Soft Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#1f0b04]/80 via-[#2b170c]/30 to-black/40" />
